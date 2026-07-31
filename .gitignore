@@ -1,0 +1,15 @@
+# 임시 파일
+*.tmp
+*.bak
+~$*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# 에디터
+.vscode/
+.idea/
+
+# 에이전트 상태
+.omc/
