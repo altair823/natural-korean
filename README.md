@@ -22,13 +22,13 @@ AI 에이전트가 내놓는 한국어에는 되풀이되는 버릇이 넷 있�
 
 `을 통해`와 `개선되어졌`은 영어 수동태와 이중 피동입니다. `환변`은 어디에도 없는 줄임말이고, `체크`는 '확인'이라는 낱말이 이미 자리 잡았는데도 발음만 옮긴 음차입니다. `캐시 로직 리팩터링`은 조사가 빠져 무엇이 무엇을 꾸미는지 두 갈래로 갈립니다.
 
-취향 문제가 아닙니다. 국립국어원은 「한눈에 알아보는 공공언어 바로 쓰기」에서 조사와 어미를 지나치게 생략하지 말라고 못 박고, 외국어 번역투를 따로 조항으로 두었습니다. KatFishNet(ACL 2025)은 여기에 숫자를 붙였습니다. LLM이 쓴 한국어 문장은 61%에 쉼표가 있었고 사람이 쓴 문장은 26%였습니다. 쉼표 빈도 하나만으로 AI 문체를 가려내는 정확도가 AUC 94.88%에 이릅니다. 사람은 이 차이를 수치로 재지 못해도 읽으면서 느낍니다.
+취향 문제가 아닙니다. 국립국어원은 「한눈에 알아보는 공공언어 바로 쓰기」에서 조사와 어미를 지나치게 생략하지 말라고 못 박습니다. 외국어 번역투도 따로 조항으로 두었습니다. KatFishNet(ACL 2025)은 여기에 숫자를 붙였습니다. LLM이 쓴 한국어 문장은 61%에 쉼표가 있었고 사람이 쓴 문장은 26%였습니다. 쉼표 빈도 하나만으로 AI 문체를 가려내는 정확도가 AUC 94.88%에 이릅니다. 사람은 이 차이를 수치로 재지 못해도 읽으면서 느낍니다.
 
 ## 쓰는 법
 
 규칙 문서를 프로젝트 안에 복사한 다음 지침 파일에서 `CORE.md`를 가리킵니다.
 
-1. `CORE.md`와 `CHECKLIST.md`, `rules/`를 프로젝트에 복사합니다. 위치는 어디든 됩니다. 아래 예시는 `.natural-korean/`에 두었다고 가정합니다.
+1. 이 저장소를 내려받아 `CORE.md`와 `CHECKLIST.md`, `rules/`를 프로젝트에 복사합니다. 위치는 어디든 됩니다. 아래 예시는 `.natural-korean/`에 두었다고 가정합니다.
 2. `CLAUDE.md`나 `AGENTS.md`에 두 줄을 넣습니다.
 
 ```markdown
@@ -43,7 +43,7 @@ Claude Code라면 파일 참조 문법도 됩니다.
 한국어로 답할 때는 @.natural-korean/CORE.md 를 따른다.
 ```
 
-에이전트는 평소 `CORE.md`만 읽고, 판단이 필요할 때 `rules/`를 찾아봅니다. `CORE.md`는 매 턴 컨텍스트에 들어가므로 100줄을 상한으로 둡니다. 지금은 62줄입니다.
+에이전트는 평소 `CORE.md`만 읽고, 판단이 필요할 때 `rules/`를 찾아봅니다. `CORE.md`는 매 턴 컨텍스트에 들어가므로 100줄을 상한으로 둡니다.
 
 형식은 플레인 마크다운입니다. 도구 전용 포맷을 쓰지 않아서 Claude Code뿐 아니라 Codex, Gemini, Cursor에도 같은 파일을 그대로 붙입니다.
 
@@ -85,10 +85,12 @@ Claude Code라면 파일 참조 문법도 됩니다.
 | | korean-skills | natural-korean |
 |---|---|---|
 | 작동 시점 | 사후 교정 — 쓰인 글을 검사하고 다시 씀 | 사전 예방 — 쓰기 전에 따르는 규칙 |
-| 호출 방식 | 사용자가 스킬을 부름 | 항상 로드됨 |
-| 지원 도구 | Agent Skills 형식 (Claude Code, Cursor) | 플레인 마크다운 (Codex, Gemini 포함 전부) |
+| 로드 시점 | 조건부 — 호출·감지 시 | 상시 — 매 턴 컨텍스트 |
+| 배포 형식 | Agent Skills (SKILL.md) | 플레인 마크다운 |
 | 분류 축 | 텍스트 일반 | 표면별 (대화·커밋·코드·문서) |
 | 과교정 | 다루지 않음 | 역방향 규칙으로 명시 |
+
+비교는 2026년 7월 기준입니다.
 
 둘은 대체 관계가 아닙니다. 예방 규칙을 걸어 두고도 남는 문제는 사후 교정기가 잡습니다. 규칙 문서를 늘 걸어 두고 중요한 글만 korean-skills로 한 번 더 훑는 조합이 자연스럽습니다.
 
@@ -98,7 +100,7 @@ Claude Code라면 파일 참조 문법도 됩니다.
 
 - [국립국어원, 「한눈에 알아보는 공공언어 바로 쓰기」(개정판, 2022)](https://www.korean.go.kr/front/etcData/etcDataView.do?mn_id=208&etc_seq=699) — 조사 생략 금지, 외국어 번역투 삼가기, 어려운 한자어 조항
 - [김순영(2012), 「영한 번역에 나타난 번역투 문장」, 『새국어생활』 22(1)](https://www.korean.go.kr/nkview/nklife/2012_1/22_0105.pdf) — 구문·굴절·전치사구 번역투 분류
-- [Park et al.(2025), KatFishNet: Detecting LLM-Generated Korean Text through Linguistic Feature Analysis, ACL 2025](https://aclanthology.org/2025.acl-long.1030/) — 쉼표 빈도 AUC 94.88%, 품사 다양성 AUC 82.99%
+- [Park et al.(2025), KatFishNet: Detecting LLM-Generated Korean Text through Linguistic Feature Analysis, ACL 2025](https://aclanthology.org/2025.acl-long.1030/) — 쉼표 빈도 AUC 94.88%(에세이), 품사 다양성 AUC 82.99%(에세이)
 - [Microsoft Korean Localization Style Guide](https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf) — 받침에 따른 조사 선택, 대명사 생략
 - [DaleSeo/korean-skills](https://github.com/DaleSeo/korean-skills) — 선행 프로젝트
 - [번역체 문장/영어](https://namu.wiki/w/%EB%B2%88%EC%97%AD%EC%B2%B4%20%EB%AC%B8%EC%9E%A5/%EC%98%81%EC%96%B4) · [번역체 문장/일본어](https://namu.wiki/w/%EB%B2%88%EC%97%AD%EC%B2%B4%20%EB%AC%B8%EC%9E%A5/%EC%9D%BC%EB%B3%B8%EC%96%B4) — 나무위키
