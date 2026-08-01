@@ -28,8 +28,21 @@ AI 에이전트가 내놓는 한국어에는 되풀이되는 버릇이 넷 있�
 
 규칙 문서를 프로젝트 안에 복사한 다음 지침 파일에서 `CORE.md`를 가리킵니다.
 
-1. 이 저장소를 내려받아 `CORE.md`와 `CHECKLIST.md`, `rules/`를 프로젝트에 복사합니다. 위치는 어디든 됩니다. 아래 예시는 `.natural-korean/`에 두었다고 가정합니다.
-2. `CLAUDE.md`나 `AGENTS.md`에 두 줄을 넣습니다.
+한 줄로 설치합니다. 규칙 파일만 내려받습니다.
+
+```bash
+mkdir -p .natural-korean && curl -sL https://github.com/altair823/natural-korean/archive/main.tar.gz | tar xz --strip-components=1 -C .natural-korean --wildcards '*/CORE.md' '*/CHECKLIST.md' '*/rules/*'
+```
+
+나중에 `git pull`로 갱신하려면 clone을 씁니다.
+
+```bash
+git clone --depth 1 https://github.com/altair823/natural-korean .natural-korean
+```
+
+위치는 어디든 됩니다. 아래 예시는 `.natural-korean/`에 두었다고 가정합니다.
+
+그다음 `CLAUDE.md`나 `AGENTS.md`에 두 줄을 넣습니다.
 
 ```markdown
 <!-- CLAUDE.md 또는 AGENTS.md -->
