@@ -28,13 +28,19 @@ AI 에이전트가 내놓는 한국어에는 되풀이되는 버릇이 넷 있�
 
 규칙 문서를 프로젝트 안에 복사한 다음 지침 파일에서 `CORE.md`를 가리킵니다.
 
-한 줄로 설치합니다. 규칙 파일만 내려받습니다.
+한 줄로 설치합니다. macOS와 Linux는 이렇게 씁니다.
 
 ```bash
-mkdir -p .natural-korean && curl -sL https://github.com/altair823/natural-korean/archive/main.tar.gz | tar xz --strip-components=1 -C .natural-korean --wildcards '*/CORE.md' '*/CHECKLIST.md' '*/rules/*'
+mkdir -p .natural-korean && curl -sL https://github.com/altair823/natural-korean/archive/main.tar.gz | tar xz --strip-components=1 -C .natural-korean
 ```
 
-나중에 `git pull`로 갱신하려면 clone을 씁니다.
+Windows PowerShell은 이렇게 씁니다. `curl.exe`와 `tar`는 Windows 10부터 기본으로 들어 있습니다.
+
+```powershell
+curl.exe -sLo nk.tar.gz https://github.com/altair823/natural-korean/archive/main.tar.gz; mkdir .natural-korean -Force > $null; tar xzf nk.tar.gz --strip-components=1 -C .natural-korean; del nk.tar.gz
+```
+
+나중에 `git pull`로 갱신하려면 clone을 씁니다. 어느 플랫폼에서나 같습니다.
 
 ```bash
 git clone --depth 1 https://github.com/altair823/natural-korean .natural-korean
